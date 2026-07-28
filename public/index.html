@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RH Connect</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>RH Connect</h1>
+  <p>Simule entrevistas com IA e receba feedback profissional</p>
+</header>
+
+<!-- TELA 1: SELEÇÃO -->
+<div class="card" id="screen-select">
+  <label>Área Profissional</label>
+  <select id="area">
+    <option value="Tecnologia">Tecnologia</option>
+    <option value="Gestão">Gestão</option>
+  </select>
+
+  <label>Subárea</label>
+  <select id="subarea"></select>
+
+  <label>Nível de Senioridade</label>
+  <select id="nivel">
+    <option>Júnior</option><option>Pleno</option><option>Sênior</option>
+  </select>
+
+  <button class="btn" onclick="iniciarEntrevista()">Iniciar Entrevista</button>
+  <div class="errbox hidden" id="err-select"></div>
+</div>
+
+<!-- TELA 2: LOADING -->
+<div class="card hidden center" id="screen-loading">
+  <div class="spinner"></div>
+  <p id="loading-msg">Gerando perguntas personalizadas...</p>
+</div>
+
+<!-- TELA 3: ENTREVISTA -->
+<div class="card hidden" id="screen-interview">
+  <div class="progress" id="progress"></div>
+  <span class="q-tag" id="q-tag"></span>
+  <div class="q-text" id="q-text"></div>
+  <textarea id="resposta" placeholder="Digite sua resposta ou use o microfone..."></textarea>
+  <div class="rowbtns">
+    <button class="btn sec" id="btn-voz" onclick="toggleVoz()">🎤 Responder por Voz</button>
+    <button class="btn" onclick="proximaPergunta()">Próxima →</button>
+  </div>
+</div>
+
+<!-- TELA 4: RESULTADOS -->
+<div class="card hidden" id="screen-results">
+  <h2>Relatório de Desempenho</h2>
+
+  <div class="summary-panel" id="summary-panel"></div>
+
+  <canvas id="radar" width="360" height="360"></canvas>
+
+  <h2>Avaliação por Pergunta</h2>
+  <div id="perguntas-avaliadas"></div>
+
+  <h2>Pontos Fortes</h2>
+  <ul class="strengths" id="lista-fortes"></ul>
+  <h2>Pontos a Melhorar</h2>
+  <ul class="weak" id="lista-fracos"></ul>
+  <h2>Vícios de Linguagem</h2>
+  <ul id="lista-vicios"></ul>
+
+  <h2>Feedback Completo</h2>
+  <div id="feedback-completo"></div>
+
+  <button class="btn" onclick="location.reload()">Nova Entrevista</button>
+</div>
+
+<script src="/js/script.js"></script>
+</body>
+</html>
