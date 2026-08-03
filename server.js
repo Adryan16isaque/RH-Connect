@@ -8,6 +8,7 @@ const GROQ_API_KEY = (process.env.GROQ_API_KEY || "").trim().replace(/^["']|["']
 const GROQ_MODEL = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
+//validacao
 if (!GROQ_API_KEY) {
   console.warn("⚠️  GROQ_API_KEY não encontrada. Configure o arquivo .env (veja .env.example).");
 } else if (!GROQ_API_KEY.startsWith("gsk_")) {
@@ -29,10 +30,12 @@ app.post("/api/groq", async (req, res) => {
     return res.status(500).json({ error: "GROQ_API_KEY não configurada no servidor (.env)." });
   }
   const { systemPrompt, userPrompt, temperature } = req.body;
+  //validacao 
   if (!systemPrompt || !userPrompt) {
     return res.status(400).json({ error: "systemPrompt e userPrompt são obrigatórios." });
   }
 
+  //requisicao
   try {
     const groqRes = await fetch(GROQ_URL, {
       method: "POST",
@@ -52,25 +55,27 @@ app.post("/api/groq", async (req, res) => {
     });
 
     const data = await groqRes.json();
-
+    //validacao
     if (!groqRes.ok || data.error) {
       return res.status(groqRes.status || 500).json({ error: data.error?.message || "Erro na API Groq." });
     }
     if (!data.choices || !data.choices[0]) {
       return res.status(502).json({ error: "Resposta inesperada da API Groq." });
     }
-
+    // conversao da resposta da IA
     const parsed = JSON.parse(data.choices[0].message.content);
     res.json(parsed);
+
   } catch (err) {
     res.status(500).json({ error: err.message || "Falha ao contatar a API Groq." });
   }
 });
-
+//caso nenhuma rota responda 
 app.use((req, res) => {
   res.status(404).send(`Rota não encontrada: ${req.method} ${req.url}. Acesse http://localhost:${PORT}/ (raiz).`);
 });
 
+//incializa servidor
 app.listen(PORT, () => {
   console.log(`RH Connect rodando em http://localhost:${PORT}`);
 });
